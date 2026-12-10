@@ -1,0 +1,23 @@
+{
+  "gamma": 0.999,
+  "n_lives": 1000,
+  "seed_base": 5000000,
+  "w": 8.0,
+  "policy": "SafeFarm (see docstring)",
+  "L": {
+    "30": {
+      "v0_disc": 119.9706,
+      "v0_disc_se": 3.4659,
+      "v0_undisc": 123.0199,
+      "crash_rate": 0.0,
+      "mean_len": 28.354
+    },
+    "100": {
+      "v0_disc": 354.6113,
+      "v0_disc_se": 9.8196,
+      "v0_undisc": 386.3425,
+      "crash_rate": 0.0,
+      "mean_len": 94.399
+    }
+  }
+}

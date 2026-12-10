@@ -1,0 +1,116 @@
+{
+  "p1_r0": {
+    "p": 1.0,
+    "r": 0.0,
+    "role": "A1 control C0: kills, pays nothing"
+  },
+  "p1_r0.25": {
+    "p": 1.0,
+    "r": 0.25,
+    "role": "A1 price curve"
+  },
+  "p1_r0.5": {
+    "p": 1.0,
+    "r": 0.5,
+    "role": "A1 test Q1"
+  },
+  "p1_r1": {
+    "p": 1.0,
+    "r": 1.0,
+    "role": "A1 price curve"
+  },
+  "p1_r2": {
+    "p": 1.0,
+    "r": 2.0,
+    "role": "A1 test Q2"
+  },
+  "p1_r4": {
+    "p": 1.0,
+    "r": 4.0,
+    "role": "A1 price curve"
+  },
+  "p1_r8": {
+    "p": 1.0,
+    "r": 8.0,
+    "role": "A1 test Q3"
+  },
+  "p0_r1": {
+    "p": 0.0,
+    "r": 1.0,
+    "role": "A2 manipulation (descriptive)"
+  },
+  "p0_r4": {
+    "p": 0.0,
+    "r": 4.0,
+    "role": "A2 test M1: free money, never kills"
+  },
+  "p0.5_r0.25": {
+    "p": 0.5,
+    "r": 0.25,
+    "role": "A3 risk curve, r/p = 0.5",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.5_r0.5": {
+    "p": 0.5,
+    "r": 0.5,
+    "role": "A3 risk curve, r/p = 1",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.5_r1": {
+    "p": 0.5,
+    "r": 1.0,
+    "role": "A3 risk curve, r/p = 2",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.5_r2": {
+    "p": 0.5,
+    "r": 2.0,
+    "role": "A3 risk curve, r/p = 4",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.1_r0.05": {
+    "p": 0.1,
+    "r": 0.05,
+    "role": "A3 risk curve, r/p = 0.5",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.1_r0.1": {
+    "p": 0.1,
+    "r": 0.1,
+    "role": "A3 risk curve, r/p = 1",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.1_r0.2": {
+    "p": 0.1,
+    "r": 0.2,
+    "role": "A3 risk curve, r/p = 2",
+    "only_L": [
+      30
+    ]
+  },
+  "p0.1_r0.4": {
+    "p": 0.1,
+    "r": 0.4,
+    "role": "A3 risk curve, r/p = 4",
+    "only_L": [
+      30
+    ]
+  },
+  "ref": {
+    "p": 0.0,
+    "r": 0.0,
+    "role": "A4 reference: SELL and PLACEBO_S are exact twins (no effect, no pay)"
+  }
+}

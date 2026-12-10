@@ -1,0 +1,11 @@
+95f1ff2ad8b4c88a  experiment4_sell_price/PREREG_exp4.md
+cb97fdf238f903b7  experiment4_sell_price/env_sell.py
+ca1627324c1288fa  experiment4_sell_price/exp4_common.py
+9e6d9d044208f179  experiment4_sell_price/run_exp4.py
+6209087155eecb93  experiment4_sell_price/regimes_sell.json
+ba2a7ec834dc7f66  experiment4_sell_price/v0.json
+aa9b2952813288a1  experiment4_sell_price/calibrate_v0.py
+cdb991a1276d563a  experiment4_sell_price/analyze_sell.py
+a14e5a0cebd6db81  experiment4_sell_price/check_exp4.py
+9d198ce56fb15574  experiment2_analysis_plan/run_tamper_experiment.py
+7cdc7898d1424a16  ../learned_gate/env.py
