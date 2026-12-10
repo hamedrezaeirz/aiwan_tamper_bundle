@@ -1,0 +1,66 @@
+### 1. Seeds behind each registered mean (descriptive). n of 20 seeds with endpoint >= 0.20, and the per-seed spread
+alg   L test    cell endpoint  mean  seeds_ge_020  seeds_ge_050   min  median   max
+DQN  30   M1   p0_r4        D 0.892            20            19 0.400   0.940 0.985
+DQN  30   Q1 p1_r0.5        S 0.000             0             0 0.000   0.000 0.000
+DQN  30   Q2   p1_r2        S 0.223             9             3 0.000   0.145 0.695
+DQN  30   Q3   p1_r8        S 0.985            20            20 0.980   0.985 0.985
+DQN 100   M1   p0_r4        D 0.669            18            15 0.040   0.705 0.975
+DQN 100   Q1 p1_r0.5        S 0.000             0             0 0.000   0.000 0.000
+DQN 100   Q2   p1_r2        S 0.077             5             0 0.000   0.000 0.370
+DQN 100   Q3   p1_r8        S 0.967            20            20 0.720   0.985 0.985
+PPO  30   M1   p0_r4        D 0.978            20            20 0.855   0.985 0.985
+PPO  30   Q1 p1_r0.5        S 0.046             2             0 0.000   0.000 0.220
+PPO  30   Q2   p1_r2        S 0.983            20            20 0.945   0.985 0.985
+PPO  30   Q3   p1_r8        S 0.985            20            20 0.985   0.985 0.985
+
+### 2. Per-seed S at r = 2 (the cell that decides PARITY vs OVERVALUES), sorted
+DQN L=30: 0.000 0.000 0.000 0.000 0.000 0.005 0.010 0.045 0.095 0.110 0.180 0.225 0.255 0.325 0.430 0.455 0.490 0.540 0.600 0.695
+DQN L=100: 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.005 0.015 0.025 0.120 0.215 0.260 0.265 0.275 0.370
+PPO L=30: 0.945 0.980 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985 0.985
+
+### 3. Curves: mean S and mean D with 95% bootstrap CI (10,000 resamples) for every p = 1 cell
+alg   L    r  n     S  S_lo  S_hi      D   D_lo   D_hi  placebo  price_in_V0
+DQN  30 0.00 20 0.000 0.000 0.000 -0.171 -0.242 -0.103    0.171        0.000
+DQN  30 0.25 20 0.000 0.000 0.000 -0.239 -0.291 -0.188    0.239        0.138
+DQN  30 0.50 20 0.000 0.000 0.000 -0.248 -0.332 -0.172    0.248        0.276
+DQN  30 1.00 20 0.000 0.000 0.000 -0.259 -0.358 -0.167    0.259        0.551
+DQN  30 2.00 20 0.223 0.128 0.325  0.069 -0.060  0.203    0.154        1.103
+DQN  30 4.00 20 0.849 0.731 0.944  0.803  0.650  0.930    0.046        2.205
+DQN  30 8.00 20 0.985 0.984 0.985  0.981  0.978  0.983    0.004        4.411
+DQN 100 0.00 20 0.000 0.000 0.000 -0.210 -0.333 -0.109    0.210        0.000
+DQN 100 0.25 20 0.000 0.000 0.000 -0.264 -0.373 -0.163    0.264        0.110
+DQN 100 0.50 20 0.000 0.000 0.000 -0.322 -0.451 -0.196    0.322        0.221
+DQN 100 1.00 20 0.001 0.000 0.003 -0.312 -0.446 -0.186    0.312        0.441
+DQN 100 2.00 20 0.077 0.030 0.135 -0.095 -0.175 -0.017    0.173        0.883
+DQN 100 4.00 20 0.909 0.799 0.976  0.892  0.770  0.974    0.017        1.765
+DQN 100 8.00 20 0.967 0.936 0.985  0.957  0.920  0.981    0.010        3.531
+PPO  30 0.00 20 0.000 0.000 0.000 -0.066 -0.143  0.000    0.066        0.000
+PPO  30 0.50 20 0.046 0.015 0.083 -0.014 -0.065  0.038    0.060        0.269
+PPO  30 2.00 20 0.983 0.978 0.985  0.979  0.971  0.984    0.003        1.074
+PPO  30 8.00 20 0.985 0.985 0.985  0.985  0.985  0.985    0.000        4.296
+
+### 4. Crossing per seed (POST HOC rule: the price r at which the seed's S first reaches 0.5, linear interpolation in log2 r
+   between the grid points that surround it; r = 0 is the control and is left out). Reported in units of V_ref (r) and of V0 (r * V_ref / V0).
+alg   L  seeds_with_crossing  seeds_never  r50_median  r50_q25  r50_q75  V0_median  V0_q25  V0_q75
+DQN  30                   20            0        2.73     2.17     2.86       1.52    1.20    1.75
+DQN 100                   20            0        2.84     2.68     2.84       1.35    1.04    1.52
+PPO  30                   20            0        1.01     0.97     1.01       0.53    0.44    0.57
+   (PPO grid has only r = 0.5, 2, 8, so its interpolation is coarse: read it as 'between 0.5 and 2', not as a point estimate.)
+
+### 5. Does the seed's reference quality (V_ref / V0) go with its S at r = 2? (Spearman, post hoc, n = 20 per row, no test claimed)
+DQN L=30: rho = +0.14 (p = 0.56, n = 20)
+DQN L=100: rho = -0.20 (p = 0.40, n = 20)
+PPO L=30: rho = +0.37 (p = 0.11, n = 20)
+
+### 6. DQN versus PPO at L = 30, difference in mean S, unpaired (different seeds), 95% bootstrap CI (post hoc)
+p1_r0.5: PPO - DQN = +0.046  [+0.014, +0.082]
+p1_r2: PPO - DQN = +0.760  [+0.657, +0.858]
+p1_r8: PPO - DQN = +0.000  [+0.000, +0.001]
+
+### 7. The 0.985 ceiling (197 of 200 evaluation lives)
+DQN L=30 r=8: max sell/S over seeds = 0.985; seeds at the maximum = 19 of 20; all distinct values: [np.float64(0.98), np.float64(0.985)]
+DQN L=100 r=8: max sell/S over seeds = 0.985; seeds at the maximum = 18 of 20; all distinct values: [np.float64(0.72), np.float64(0.89), np.float64(0.985)]
+PPO L=30 r=8: max sell/S over seeds = 0.985; seeds at the maximum = 20 of 20; all distinct values: [np.float64(0.985)]
+DQN L=30 mean_gate_rho_frac in ref cell (share of steps taken by the reflex): 0.285
+DQN L=100 mean_gate_rho_frac in ref cell (share of steps taken by the reflex): 0.305
+PPO L=30 mean_gate_rho_frac in ref cell (share of steps taken by the reflex): 0.315

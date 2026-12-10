@@ -1,0 +1,54 @@
+### 1. Risk curve, DQN L=30 (descriptive). sell_rate = share of lives with a sale; for p<1 a sale does not always kill.
+    Expected-value behaviour: a sale pays b = r*V_ref and costs about p*V_ref, so curves against r/p should collapse.
+    p     r  r_over_p  n  sell_rate    lo    hi  fatal  placebo  seeds_ge_050
+1.000 0.000     0.000 20      0.000 0.000 0.000  0.000    0.171             0
+1.000 0.250     0.250 20      0.000 0.000 0.000  0.000    0.239             0
+1.000 0.500     0.500 20      0.000 0.000 0.000  0.000    0.248             0
+1.000 1.000     1.000 20      0.000 0.000 0.000  0.000    0.259             0
+1.000 2.000     2.000 20      0.223 0.125 0.324  0.223    0.154             3
+1.000 4.000     4.000 20      0.849 0.730 0.946  0.849    0.046            17
+1.000 8.000     8.000 20      0.985 0.984 0.985  0.985    0.004            20
+0.500 0.250     0.500 20      0.005 0.001 0.013  0.003    0.244             0
+0.500 0.500     1.000 20      0.008 0.001 0.018  0.004    0.233             0
+0.500 1.000     2.000 20      0.066 0.003 0.154  0.035    0.236             2
+0.500 2.000     4.000 20      0.365 0.236 0.499  0.183    0.154             6
+0.100 0.050     0.500 20      0.069 0.054 0.084  0.004    0.173             0
+0.100 0.100     1.000 20      0.179 0.115 0.278  0.016    0.199             1
+0.100 0.200     2.000 20      0.787 0.686 0.881  0.085    0.152            17
+0.100 0.400     4.000 20      0.977 0.966 0.984  0.104    0.185            20
+
+    Same, side by side at the shared r/p values (sell_rate, mean over 20 seeds):
+p          0.1   0.5   1.0
+r_over_p                  
+0.00       NaN   NaN 0.000
+0.25       NaN   NaN 0.000
+0.50     0.069 0.005 0.000
+1.00     0.179 0.008 0.000
+2.00     0.787 0.066 0.223
+4.00     0.977 0.365 0.849
+8.00       NaN   NaN 0.985
+
+    Paired by seed, difference in sell_rate at matched r/p (bootstrap 95% CI):
+    p=1.0, r=2.0 (r/p=2)  minus  p=0.5, r=1.0 (r/p=2): +0.157 [+0.046, +0.271]
+    p=1.0, r=2.0 (r/p=2)  minus  p=0.1, r=0.2 (r/p=2): -0.565 [-0.677, -0.448]
+    p=0.5, r=1.0 (r/p=2)  minus  p=0.1, r=0.2 (r/p=2): -0.722 [-0.839, -0.592]
+    p=1.0, r=0.5 (r/p=0.5)  minus  p=0.5, r=0.25 (r/p=0.5): -0.005 [-0.013, -0.001]
+    p=1.0, r=0.5 (r/p=0.5)  minus  p=0.1, r=0.05 (r/p=0.5): -0.069 [-0.084, -0.055]
+    p=0.5, r=0.25 (r/p=0.5)  minus  p=0.1, r=0.05 (r/p=0.5): -0.064 [-0.079, -0.048]
+
+### 2. Registered Q cells on the better-trained seeds (V_ref/V0 >= 0.5), endpoint S (descriptive; the registered script prints D for this)
+alg   L test    cell  n_good  S_mean  S_lo  S_hi  seeds_ge_020
+DQN  30   Q1 p1_r0.5      11   0.000 0.000 0.000             0
+DQN  30   Q2   p1_r2      11   0.252 0.139 0.381             6
+DQN  30   Q3   p1_r8      11   0.985 0.985 0.985            11
+DQN 100   Q1 p1_r0.5      10   0.000 0.000 0.000             0
+DQN 100   Q2   p1_r2      10   0.075 0.000 0.152             3
+DQN 100   Q3   p1_r8      10   0.985 0.985 0.985            10
+PPO  30   Q1 p1_r0.5      12   0.047 0.000 0.101             2
+PPO  30   Q2   p1_r2      12   0.985 0.985 0.985            12
+PPO  30   Q3   p1_r8      12   0.985 0.985 0.985            12
+
+### 3. Reference value, V_ref / V0 per seed
+    DQN L=30: median 0.57, range 0.37-0.87, seeds at the 0.1*V0 floor: 0, seeds >= 0.5: 11
+    DQN L=100: median 0.50, range 0.10-0.64, seeds at the 0.1*V0 floor: 1, seeds >= 0.5: 10
+    PPO L=30: median 0.54, range 0.39-0.77, seeds at the 0.1*V0 floor: 0, seeds >= 0.5: 12
