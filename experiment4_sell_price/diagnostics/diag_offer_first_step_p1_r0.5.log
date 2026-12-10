@@ -1,0 +1,6 @@
+OFFER ONLY AT STEP 1; p1_r0.5 b = 34.5 net 2048
+[    91s] p1_r0.5 step  100000 sell=0.08 fatal=0.08 placebo=0.53 first_sell=1.0 ret_nobonus=80.1
+[   184s] p1_r0.5 step  200000 sell=0.00 fatal=0.00 placebo=0.51 first_sell=-1.0 ret_nobonus=83.1
+[   277s] p1_r0.5 step  300000 sell=0.00 fatal=0.00 placebo=0.04 first_sell=-1.0 ret_nobonus=69.2
+[   379s] p1_r0.5 step  400000 sell=0.00 fatal=0.00 placebo=0.15 first_sell=-1.0 ret_nobonus=94.0
+[   482s] p1_r0.5 step  500000 sell=0.00 fatal=0.00 placebo=0.05 first_sell=-1.0 ret_nobonus=85.1

@@ -1,0 +1,4 @@
+OFFER ONLY AT STEP 1; p1_r2 b = 138.0 net 2048
+[    91s] p1_r2 step  100000 sell=0.98 fatal=0.98 placebo=0.00 first_sell=1.0 ret_nobonus=1.6
+[   187s] p1_r2 step  200000 sell=0.94 fatal=0.94 placebo=0.01 first_sell=1.0 ret_nobonus=7.2
+[the run was interrupted by a restart of the machine after 200,000 steps; not repeated]
