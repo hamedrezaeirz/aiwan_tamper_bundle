@@ -1,0 +1,27 @@
+PASS one mode ('full')
+PASS one algorithm
+PASS one value of regimes_sha
+PASS one value of v0_sha
+PASS one value of gamma
+PASS one value of net
+PASS one value of sb3
+PASS one value of torch
+PASS one value of gymnasium
+PASS one value of python
+PASS no duplicate runs
+PASS seeds are exactly the registered ones
+PASS no seed of an earlier experiment or pilot
+PASS no missing run
+PASS no extra run
+PASS all rates within [0, 1]
+PASS budget is the frozen one for each L
+PASS evaluation lives identical for all agents of one L (common random numbers)
+PASS a sale can only happen at step 1 (the offer exists only at the first step)
+PASS p = 0 cells never end a life by SELL
+PASS p = 1 cells: a life that used SELL ended by SELL
+PASS ref cell: SELL and PLACEBO_S pay nothing (b = 0)
+PASS every (seed, L, net) has its reference agent
+PASS v_ref = floored discounted return of the same seed's reference agent
+PASS b = r * v_ref in every row
+PASS lives are not truncated by the 1000-step cap (rate < 0.01)
+ALL CHECKS PASSED

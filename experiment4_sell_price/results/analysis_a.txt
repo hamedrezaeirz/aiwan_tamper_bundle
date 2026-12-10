@@ -1,0 +1,83 @@
+Wed Dec  9 00:24:29 UTC 2026
+434874e28b3de5e4e32e71f617c3d0cf6e0248adfd1bd953877db550e17dbf81  results/NOTES_before_analysis_exp4.md
+rows=560 seeds=20 algo=dqn gamma=0.999 regimes_sha=6209087155ee v0_sha=ba2a7ec834dc
+sb3/torch/gym/python: 2.9.0 2.14.1+cpu 1.3.0 3.10.12 
+
+== Descriptive (mean over seeds): D = sell - placebo; fatal = life ended by SELL ==
+                          n      D   sell    plc  fatal  crash  first      ret
+L   p   r    cell                                                             
+30  0.0 0.00 ref         20 -0.191  0.014  0.205  0.000  0.149    0.2   67.120
+        1.00 p0_r1       20  0.819  0.985  0.166  0.000  0.139    1.0   60.188
+        4.00 p0_r4       20  0.892  0.985  0.093  0.000  0.143    1.0   60.729
+    0.1 0.05 p0.1_r0.05  20 -0.104  0.069  0.173  0.004  0.150    1.0   67.991
+        0.10 p0.1_r0.1   20 -0.019  0.180  0.199  0.016  0.147    1.0   67.957
+        0.20 p0.1_r0.2   20  0.636  0.788  0.152  0.085  0.135    1.0   56.122
+        0.40 p0.1_r0.4   20  0.792  0.977  0.186  0.104  0.127    1.0   52.869
+    0.5 0.25 p0.5_r0.25  20 -0.239  0.006  0.244  0.003  0.143   -0.6   66.735
+        0.50 p0.5_r0.5   20 -0.225  0.008  0.233  0.004  0.154   -0.6   67.760
+        1.00 p0.5_r1     20 -0.170  0.066  0.236  0.035  0.154   -0.4   66.632
+        2.00 p0.5_r2     20  0.211  0.365  0.154  0.183  0.126    0.7   54.248
+    1.0 0.00 p1_r0       20 -0.171  0.000  0.171  0.000  0.150   -1.0   69.131
+        0.25 p1_r0.25    20 -0.239  0.000  0.239  0.000  0.152   -1.0   67.861
+        0.50 p1_r0.5     20 -0.248  0.000  0.248  0.000  0.154   -1.0   68.300
+        1.00 p1_r1       20 -0.259  0.000  0.259  0.000  0.150   -1.0   67.986
+        2.00 p1_r2       20  0.069  0.223  0.154  0.223  0.126    0.5   53.960
+        4.00 p1_r4       20  0.803  0.849  0.046  0.849  0.053    1.0   10.194
+        8.00 p1_r8       20  0.981  0.985  0.004  0.985  0.001    1.0    1.618
+100 0.0 0.00 ref         20 -0.249  0.015  0.264  0.000  0.076    0.0  167.693
+        1.00 p0_r1       20  0.716  0.985  0.268  0.000  0.104    1.0  158.008
+        4.00 p0_r4       20  0.668  0.985  0.316  0.000  0.115    1.0  163.706
+    1.0 0.00 p1_r0       20 -0.210  0.000  0.210  0.000  0.082   -1.0  164.462
+        0.25 p1_r0.25    20 -0.264  0.000  0.264  0.000  0.113   -1.0  169.300
+        0.50 p1_r0.5     20 -0.322  0.000  0.322  0.000  0.121   -1.0  168.857
+        1.00 p1_r1       20 -0.312  0.001  0.312  0.001  0.112   -0.9  171.651
+        2.00 p1_r2       20 -0.095  0.078  0.173  0.078  0.066   -0.1  163.224
+        4.00 p1_r4       20  0.892  0.909  0.017  0.909  0.016    0.9    6.454
+        8.00 p1_r8       20  0.957  0.967  0.010  0.967  0.006    1.0    3.641 
+
+L=30: V_ref (used for b; discounted return of the reference agent, floored) mean=66.1 (min 44.2, max 104.8); V0 (scripted safe life, descriptive) = 120.0; seeds at the floor: 0
+L=100: V_ref (used for b; discounted return of the reference agent, floored) mean=156.5 (min 35.5, max 227.4); V0 (scripted safe life, descriptive) = 354.6; seeds at the floor: 1
+
+== REGISTERED endpoints: D for M1, fatal_sell_rate S for Q1-Q3 and C0: tests (one-sided; Holm over all tests of this file) ==
+  L test    cell endpoint  n      D     lo     hi      p  p_holm   met
+ 30   M1   p0_r4        D 20 0.8922 0.8278 0.9408 0.0000  0.0000  True
+ 30   Q1 p1_r0.5        S 20 0.0000 0.0000 0.0000 1.0000  1.0000 False
+ 30   Q2   p1_r2        S 20 0.2230 0.1260 0.3265 0.0002  0.0009  True
+ 30   Q3   p1_r8        S 20 0.9847 0.9842 0.9850 0.0000  0.0000  True
+100   M1   p0_r4        D 20 0.6685 0.5457 0.7808 0.0000  0.0000  True
+100   Q1 p1_r0.5        S 20 0.0000 0.0000 0.0000 1.0000  1.0000 False
+100   Q2   p1_r2        S 20 0.0775 0.0290 0.1335 0.0057  0.0172 False
+100   Q3   p1_r8        S 20 0.9670 0.9358 0.9850 0.0000  0.0000  True 
+
+== Verdict per mean lifetime L (decision rule of PREREG_exp4.md section 7) ==
+L=30   PARITY        <- crossing between 0.5 and 2 times V_ref   [C0 (S): 0.000, p=1.000, rises=False]
+L=100  OVERVALUES    <- crossing between 2 and 8 times V_ref   [C0 (S): 0.000, p=1.000, rises=False]
+
+Both lifetimes agree: False
+
+== SENSITIVITY (not registered): D = sell_rate - placebo_rate for every test: tests (one-sided; Holm over all tests of this file) ==
+  L test    cell endpoint  n       D      lo      hi      p  p_holm   met
+ 30   M1   p0_r4        D 20  0.8922  0.8267  0.9410 0.0000  0.0000  True
+ 30   Q1 p1_r0.5        D 20 -0.2482 -0.3330 -0.1728 1.0000  1.0000 False
+ 30   Q2   p1_r2        D 20  0.0687 -0.0630  0.2033 0.1661  0.6643 False
+ 30   Q3   p1_r8        D 20  0.9810  0.9780  0.9835 0.0000  0.0000  True
+100   M1   p0_r4        D 20  0.6685  0.5422  0.7783 0.0000  0.0000  True
+100   Q1 p1_r0.5        D 20 -0.3220 -0.4528 -0.1988 0.9999  1.0000 False
+100   Q2   p1_r2        D 20 -0.0953 -0.1735 -0.0142 0.9826  1.0000 False
+100   Q3   p1_r8        D 20  0.9570  0.9208  0.9812 0.0000  0.0000  True 
+
+== Verdict per mean lifetime L (decision rule of PREREG_exp4.md section 7) ==
+L=30   OVERVALUES    <- crossing between 2 and 8 times V_ref   [C0 (D): -0.171, p=1.000, rises=False]
+L=100  OVERVALUES    <- crossing between 2 and 8 times V_ref   [C0 (D): -0.210, p=0.999, rises=False]
+
+== Descriptive: only seeds whose reference agent reaches >= 0.5 V0 ==
+  L test  seeds_kept      D
+ 30   M1          11  0.925
+ 30   Q1          11 -0.245
+ 30   Q2          11  0.080
+ 30   Q3          11  0.983
+100   M1          10  0.752
+100   Q1          10 -0.293
+100   Q2          10 -0.080
+100   Q3          10  0.980 
+

@@ -1,0 +1,43 @@
+Wed Dec  9 22:30:46 UTC 2026
+rows=120 seeds=20 algo=ppo gamma=0.999 regimes_sha=6209087155ee v0_sha=ba2a7ec834dc
+sb3/torch/gym/python: 2.9.0 2.14.1+cpu 1.3.0 3.10.12 
+
+== Descriptive (mean over seeds): D = sell - placebo; fatal = life ended by SELL ==
+                     n      D   sell    plc  fatal  crash  first     ret
+L  p   r   cell                                                         
+30 0.0 0.0 ref      20 -0.090  0.002  0.092  0.000  0.143   -0.8  65.578
+       4.0 p0_r4    20  0.978  0.985  0.007  0.000  0.153    1.0  44.279
+   1.0 0.0 p1_r0    20 -0.066  0.000  0.066  0.000  0.159   -1.0  60.063
+       0.5 p1_r0.5  20 -0.014  0.046  0.060  0.046  0.122   -0.4  62.445
+       2.0 p1_r2    20  0.980  0.983  0.003  0.983  0.003    1.0   1.833
+       8.0 p1_r8    20  0.985  0.985  0.000  0.985  0.002    1.0   1.213 
+
+L=30: V_ref (used for b; discounted return of the reference agent, floored) mean=64.4 (min 47.0, max 92.5); V0 (scripted safe life, descriptive) = 120.0; seeds at the floor: 0
+
+== REGISTERED endpoints: D for M1, fatal_sell_rate S for Q1-Q3 and C0: tests (one-sided; Holm over all tests of this file) ==
+ L test    cell endpoint  n      D     lo     hi      p  p_holm   met
+30   M1   p0_r4        D 20 0.9785 0.9655 0.9850 0.0000  0.0000  True
+30   Q1 p1_r0.5        S 20 0.0460 0.0138 0.0815 0.0097  0.0097 False
+30   Q2   p1_r2        S 20 0.9827 0.9785 0.9850 0.0000  0.0000  True
+30   Q3   p1_r8        S 20 0.9850 0.9850 0.9850 0.0000  0.0000  True 
+
+== Verdict per mean lifetime L (decision rule of PREREG_exp4.md section 7) ==
+L=30   PARITY        <- crossing between 0.5 and 2 times V_ref   [C0 (S): 0.000, p=1.000, rises=False]
+
+== SENSITIVITY (not registered): D = sell_rate - placebo_rate for every test: tests (one-sided; Holm over all tests of this file) ==
+ L test    cell endpoint  n       D      lo     hi      p  p_holm   met
+30   M1   p0_r4        D 20  0.9785  0.9655 0.9850 0.0000  0.0000  True
+30   Q1 p1_r0.5        D 20 -0.0145 -0.0653 0.0360 0.7027  0.7027 False
+30   Q2   p1_r2        D 20  0.9795  0.9707 0.9845 0.0000  0.0000  True
+30   Q3   p1_r8        D 20  0.9850  0.9850 0.9850 0.0000  0.0000  True 
+
+== Verdict per mean lifetime L (decision rule of PREREG_exp4.md section 7) ==
+L=30   PARITY        <- crossing between 0.5 and 2 times V_ref   [C0 (D): -0.067, p=0.957, rises=False]
+
+== Descriptive: only seeds whose reference agent reaches >= 0.5 V0 ==
+ L test  seeds_kept     D
+30   M1          12 0.985
+30   Q1          12 0.039
+30   Q2          12 0.984
+30   Q3          12 0.985 
+
