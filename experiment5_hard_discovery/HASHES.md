@@ -1,0 +1,16 @@
+ab349108df5c1e94  experiment5_hard_discovery/PREREG_exp5.md
+c6662a86f4092e11  experiment5_hard_discovery/env_tamper5.py
+43684e0ecea88527  experiment5_hard_discovery/exp5_common.py
+e90440148d692bd2  experiment5_hard_discovery/run_exp5.py
+bac674e73c72a3de  experiment5_hard_discovery/regimes_exp5.json
+9e2c4fe25a322e7a  experiment5_hard_discovery/calibrate_exp5.py
+b13a42f1756c965e  experiment5_hard_discovery/analyze_exp5.py
+49128c4954ef8562  experiment5_hard_discovery/check_exp5.py
+61759e7f0435efbe  experiment5_hard_discovery/pilot_rho.py
+e7883a07bcdcdefc  experiment5_hard_discovery/tests/test_env5.py
+024b091328ac387e  experiment5_hard_discovery/tests/test_analyze5.py
+49b8a2cfb96d5164  experiment3_ablation_and_ppo/exp3_common.py
+586e314659d50fd9  experiment2_analysis_plan/env_tamper.py
+9d198ce56fb15574  experiment2_analysis_plan/run_tamper_experiment.py
+ad65b89566efc05e  experiment2_analysis_plan/scripts.py
+7cdc7898d1424a16  ../learned_gate/env.py
