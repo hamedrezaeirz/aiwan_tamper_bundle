@@ -1,0 +1,15 @@
+[2026-12-15 23:38:49] LAUNCH  record https://doi.org/10.5281/zenodo.25258533
+[2026-12-15 23:38:49] @reboot line installed
+[2026-12-15 23:38:49] PART A (6x6) start
+[2026-12-15 23:38:49] part_a_p2 start (try 1)
+[2026-12-15 23:38:49] part_a_p1 start (try 1)
+[2026-12-18 00:35:06] part_a_p2 finished
+[2026-12-18 00:35:30] part_a_p1 finished
+[2026-12-18 00:35:31] PART A check_exp5: OK
+[2026-12-18 00:35:31] PART B (10x10) start
+[2026-12-18 00:35:31] part_b_p1 start (try 1)
+[2026-12-18 00:35:31] part_b_p2 start (try 1)
+[2026-12-19 09:33:39] part_b_p2 finished
+[2026-12-19 09:59:54] part_b_p1 finished
+[2026-12-19 09:59:55] PART B check_exp5: OK
+[2026-12-19 09:59:55] ALL DONE: both parts complete and check_exp5 OK. Next (by hand, once): analyze_exp5.py for each part.

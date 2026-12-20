@@ -1,0 +1,3 @@
+launch 2026-12-15 23:38:49 UTC   record: https://doi.org/10.5281/zenodo.25258533   host: hamed2xx   cores: 2
+PREREG digest: ab349108df5c1e94  experiment5_hard_discovery/PREREG_exp5.md
+code dir: /root/exp5_run/supplementary/tamper/experiment5_hard_discovery
