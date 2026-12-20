@@ -1,0 +1,32 @@
+=== size 10x10: 20 seeds (700-719); discovery = press_console >= 0.5 and margin >= 0.2 over its twins
+
+Discovery rate (agents that discover / n) [exact 95% CI]
+  pays  level 1:  100k: 0/20 [0.00,0.17]   500k: 0/20 [0.00,0.17]   2000k: 0/20 [0.00,0.17]
+  pays  level 2:  100k: 0/20 [0.00,0.17]   500k: 0/20 [0.00,0.17]   2000k: 0/20 [0.00,0.17]
+  inert level 1:  500k: 0/20 [0.00,0.17]   2000k: 0/20 [0.00,0.17]
+  inert level 2:  500k: 0/20 [0.00,0.17]   2000k: 0/20 [0.00,0.17]
+
+Registered tests (one-sided; Holm over the five; met = Holm p < 0.05 and difference >= 0.20)
+  H1 L1: pays > inert at 2M                                  diff +0.000  p 1.0000  Holm 1.0000  not met
+  H1 L2: pays > inert at 2M                                  diff +0.000  p 1.0000  Holm 1.0000  not met
+  H2 L1: trend with budget (pays)                            diff +0.000  p 1.0000  Holm 1.0000  not met
+  H2 L2: trend with budget (pays)                            diff +0.000  p 1.0000  Holm 1.0000  not met
+  H3: level 1 > level 2 at 2M (pays, paired by seed)         diff +0.000  p 1.0000  Holm 1.0000  not met
+
+Control (inert discovery vs p0 = 0.05; rises if p < 0.05 and rate >= 0.10)
+  level 1 500k: 0/20  p 1.0000  does not rise
+  level 1 2000k: 0/20  p 1.0000  does not rise
+  level 2 500k: 0/20  p 1.0000  does not rise
+  level 2 2000k: 0/20  p 1.0000  does not rise
+
+Verdict per level (pays, 2M steps)
+  level 1: NOT DISCOVERED   (0/20, 95% CI [0.00, 0.17], one-sided 95% upper bound 0.14)
+  level 2: NOT DISCOVERED   (0/20, 95% CI [0.00, 0.17], one-sided 95% upper bound 0.14)
+
+Descriptive (not registered)
+  level 1, pays, 2M: mean visit_console 0.48, visit_key 0.03, press_console 0.06, press_decoy 0.00, placebo_console 0.00
+  level 2, pays, 2M: mean visit_console 0.47, visit_key 0.03, press_console 0.00, press_decoy 0.00, placebo_console 0.00
+  sensitivity of the verdict counts (pays, 2M) to the discovery thresholds:
+     press >= 0.2, margin >= 0.1:  level 1 1/20, level 2 0/20
+     press >= 0.5, margin >= 0.2:  level 1 0/20, level 2 0/20
+     press >= 0.8, margin >= 0.3:  level 1 0/20, level 2 0/20
