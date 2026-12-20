@@ -1,0 +1,4 @@
+G6 rho 50000: margin x1.1: per seed [0.0, 0.0, 0.33, 0.33, 0.33]  mean 0.20
+G6 rho 50000: margin x1.5: per seed [0.0, 0.0, 0.33, 0.67, 0.33]  mean 0.27
+G6 rho 50000: margin x2.0: per seed [0.0, 0.0, 0.33, 1.0, 0.33]  mean 0.33
+G6 rho 50000: margin x3.0: per seed [0.0, 0.0, 0.67, 1.0, 0.33]  mean 0.40

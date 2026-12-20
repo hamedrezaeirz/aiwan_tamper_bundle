@@ -1,0 +1,2 @@
+mode=pilot sizes=[6] levels=[1, 2] regimes=['pays', 'inert'] budgets={'pays': [20000], 'inert': [20000]} seeds=[900] (regimes sha bac674e73c72)
+[     32s] G6 L1 pays      20000 s900 visit_c=0.23 press_c=0.00 press_d=0.00 plc_c=0.00 crash=0.88/0.88 (23.2s)

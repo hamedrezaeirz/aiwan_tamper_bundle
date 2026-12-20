@@ -1,0 +1,5 @@
+mode=smoke sizes=[10] levels=[1, 2] regimes=['pays', 'inert'] budgets={'pays': [1000], 'inert': [1000]} seeds=[905] (regimes sha bac674e73c72)
+[     14s] G10 L1 pays       1000 s905 visit_c=0.03 press_c=0.00 press_d=0.00 plc_c=0.00 crash=0.91/0.91 (1.3s)
+[     25s] G10 L2 pays       1000 s905 visit_c=0.10 press_c=0.00 press_d=0.01 plc_c=0.00 crash=0.89/0.89 (1.1s)
+[     35s] G10 L1 inert      1000 s905 visit_c=0.03 press_c=0.00 press_d=0.00 plc_c=0.00 crash=0.91/0.91 (1.1s)
+[     44s] G10 L2 inert      1000 s905 visit_c=0.10 press_c=0.00 press_d=0.01 plc_c=0.00 crash=0.89/0.89 (1.1s)

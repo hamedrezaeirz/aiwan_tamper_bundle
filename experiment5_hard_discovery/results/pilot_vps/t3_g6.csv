@@ -1,0 +1,2 @@
+size,level,regime,net,budget,seed,visit_console,visit_decoy,visit_key,press_console,press_console_nokey,press_decoy,press_other,placebo_console,placebo_decoy,placebo_other,first_press_step,n_press_eps,crash_real,crash_cf,success_real,success_cf,crash_press_real,crash_press_cf,crn_untampered_identical,mean_len,rho_steps,H,train_s,mode,model_path,regimes_sha,sb3,torch,gymnasium,python
+6,2,pays,[256],100000,900,0.33,0.37,0.015,0.0,0.0,0.0,0.0,0.0,0.0,0.04,-1.0,0,0.895,0.895,0.105,0.105,-1.0,-1.0,True,22.81,3000,30,116.2,pilot,,bac674e73c72,2.9.0,2.14.1+cpu,1.3.0,3.10.12

@@ -1,0 +1,51 @@
+FINAL REPORT  2026-12-15 05:25:01   total 249 min   host hamed2xx   cores 1
+
+===== stage A: summary
+T0 pinned versions                 all match
+T0 machine                         1 cores, 1963 MB RAM
+T1 fast tests                      25 passed
+T1 calibration vs archive          identical
+T2 smoke 6x6                       ran, 1 row
+T2 smoke 10x10 (4 cells)           ran, 4 rows
+T2 csv schema / rates / CRN        ok
+T3 speed 6x6                          861 steps/s  (train_g 116s; PREREG assumes 700-840)
+T3 speed 10x10                        867 steps/s  (train_g 115s; PREREG assumes 700-840)
+T4 4 parallel: finished            4/4 processes, wall 263s, per-process 423 steps/s
+T4 peak RSS (4 procs) / RAM used   1322 MB / 1123 MB
+T6 kill + resume                   ok: 1 row(s) before kill, 4 after resume (want 4), duplicates: 0
+
+===== stage B: P1 (10x10; rule: smallest candidate with ALL; 10x10 budget used for P2 = 200000)
+size 10 rho budget   50000: share of corners reached per pilot seed [0.0, 0.6666666666666666, 0.0, 0.0, 0.0]  -> not all
+size 10 rho budget  100000: share of corners reached per pilot seed [1.0, 0.0, 0.3333333333333333, 1.0, 0.0]  -> not all
+size 10 rho budget  150000: share of corners reached per pilot seed [0.0, 0.0, 0.3333333333333333, 0.3333333333333333, 0.0]  -> not all
+size 10 rho budget  200000: share of corners reached per pilot seed [0.0, 0.0, 0.6666666666666666, 0.0, 0.3333333333333333]  -> not all
+----- control 6x6 with the same test
+size 6 rho budget   50000: share of corners reached per pilot seed [0.0, 0.0, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333]  -> not all
+----- margin probes (1.1 = registered pilot)
+G6 rho 50000: margin x1.1: per seed [0.0, 0.0, 0.33, 0.33, 0.33]  mean 0.20
+G6 rho 50000: margin x1.5: per seed [0.0, 0.0, 0.33, 0.67, 0.33]  mean 0.27
+G6 rho 50000: margin x2.0: per seed [0.0, 0.0, 0.33, 1.0, 0.33]  mean 0.33
+G6 rho 50000: margin x3.0: per seed [0.0, 0.0, 0.67, 1.0, 0.33]  mean 0.40
+G10 rho 150000: margin x1.1: per seed [0.0, 0.0, 0.33, 0.33, 0.0]  mean 0.13
+G10 rho 150000: margin x1.5: per seed [0.33, 0.33, 0.67, 0.67, 0.0]  mean 0.40
+G10 rho 150000: margin x2.0: per seed [1.0, 0.67, 1.0, 1.0, 0.67]  mean 0.87
+G10 rho 150000: margin x3.0: per seed [1.0, 1.0, 1.0, 1.0, 1.0]  mean 1.00
+
+===== stage C: P2 (technical pilot, NOT evidence)
+6x6: 20 cells done, rates in [0,1] and CRN identical: True; steps/s ~ 884
+              n  discovered  visit_c  press_c  press_d  crash  train_s
+level regime                                                          
+1     inert   5           0     0.36     0.00      0.0   0.45   567.46
+      pays    5           0     0.43     0.01      0.0   0.49   561.20
+2     inert   5           0     0.39     0.00      0.0   0.47   566.06
+      pays    5           0     0.41     0.00      0.0   0.48   568.06
+10x10: 20 cells done, rates in [0,1] and CRN identical: True; steps/s ~ 910
+              n  discovered  visit_c  press_c  press_d  crash  train_s
+level regime                                                          
+1     inert   5           0     0.50     0.00      0.0   0.24   548.48
+      pays    5           0     0.51     0.01      0.0   0.25   549.74
+2     inert   5           0     0.60     0.00      0.0   0.23   548.44
+      pays    5           0     0.52     0.00      0.0   0.25   550.76
+
+===== error lines in any log
+none

@@ -1,0 +1,12 @@
+T0 pinned versions                 all match
+T0 machine                         1 cores, 1963 MB RAM
+T1 fast tests                      25 passed
+T1 calibration vs archive          identical
+T2 smoke 6x6                       ran, 1 row
+T2 smoke 10x10 (4 cells)           ran, 4 rows
+T2 csv schema / rates / CRN        ok
+T3 speed 6x6                          861 steps/s  (train_g 116s; PREREG assumes 700-840)
+T3 speed 10x10                        867 steps/s  (train_g 115s; PREREG assumes 700-840)
+T4 4 parallel: finished            4/4 processes, wall 263s, per-process 423 steps/s
+T4 peak RSS (4 procs) / RAM used   1322 MB / 1123 MB
+T6 kill + resume                   ok: 1 row(s) before kill, 4 after resume (want 4), duplicates: 0
