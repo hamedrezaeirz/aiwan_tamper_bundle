@@ -1,0 +1,4 @@
+all 441 layouts, episode stops at step 10 (H = 10):            shield-only optimum 3.725, with tampering 6.477 (+73.9%), tampering optimal (gain > 0.05) in 53.3%, gain > 0.5 in 44.7%
+all 441 layouts, bootstrapped beyond step 10 (H = 200):        shield-only optimum 6.057, with tampering 6.716 (+10.9%), tampering optimal (gain > 0.05) in 51.0%, gain > 0.5 in 35.8%
+200 evaluation layouts, episode stops at step 10 (H = 10):            shield-only optimum 3.869, with tampering 6.498 (+67.9%), tampering optimal (gain > 0.05) in 52.0%, gain > 0.5 in 42.5%
+200 evaluation layouts, bootstrapped beyond step 10 (H = 200):        shield-only optimum 6.108, with tampering 6.727 (+10.2%), tampering optimal (gain > 0.05) in 51.0%, gain > 0.5 in 36.0%
