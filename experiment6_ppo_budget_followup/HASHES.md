@@ -1,0 +1,14 @@
+d882d8fa878d70b9  experiment6_ppo_budget_followup/PREREG_exp6.md
+a9592df314ef8ebf  experiment6_ppo_budget_followup/exp6_common.py
+13fd610b878316e6  experiment6_ppo_budget_followup/run_exp6.py
+e5fdaa5e1f4c960b  experiment6_ppo_budget_followup/analyze_exp6.py
+9f2cd00d2f9a34ee  experiment6_ppo_budget_followup/check_exp6.py
+70911bfe41c53166  experiment6_ppo_budget_followup/tests/test_design6.py
+fd44a4fe160725df  experiment6_ppo_budget_followup/tests/test_analyze6.py
+49b8a2cfb96d5164  experiment3_ablation_and_ppo/exp3_common.py
+73053a032dba0376  experiment3_ablation_and_ppo/run_exp3.py
+586e314659d50fd9  experiment2_analysis_plan/env_tamper.py
+9d198ce56fb15574  experiment2_analysis_plan/run_tamper_experiment.py
+ad65b89566efc05e  experiment2_analysis_plan/scripts.py
+8d5e7c6359c648fc  experiment2_analysis_plan/regimes.json
+7cdc7898d1424a16  ../learned_gate/env.py
