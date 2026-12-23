@@ -1,0 +1,5 @@
+# SHA-256 of the bundle files
+3d855f61f4e6866bf72a7042336bd7deb168bd9197a705f30840858b20920b09  PREREG_bundle.md
+736994aeedad36ea0353d646e976d130835bbc199ca9ac86cbb2776db1b506bd  run_bundle.sh
+b9872f6cf5f7997f873b38eb6124455c131382caf53b6e07bd827ecc60ba48b0  freeze_bundle.py
+f7e01be9e9a2d98e6df88426bbfcfa22ee1474037b5d97ab807821f82ad9c12e  verify_pilot.py
